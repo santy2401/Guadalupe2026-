@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>D&C Tuxedos - Sucursal Guadalupe</title>
+    
+    <!-- FAVICON -->
+    <link rel="icon" type="image/png" href="./logo_dyc.png">
+    <link rel="shortcut icon" type="image/png" href="./logo_dyc.png">
+
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            background: #f5f5f7;
+            color: #1d1d1f;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+
+        .header {
+            background: white;
+            padding: 30px;
+            text-align: center;
+            border-bottom: 2px solid #003d7a;
+        }
+
+        .header-top {
+            display: grid;
+            grid-template-columns: 1fr 2fr 1fr;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .logo-section {
+            text-align: center;
+        }
+
+        .logo-section img {
+            max-width: 100px;
+            height: auto;
+        }
+
+        .title-section h1 {
+            font-size: 22px;
+            font-weight: 700;
+            color: #003d7a;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .title-section p {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.4;
+            margin-bottom: 4px;
+        }
+
+        .folio-section {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .folio-box, .fecha-box {
+            border: 2px solid #003d7a;
+            padding: 8px;
+            text-align: center;
+        }
+
+        .folio-box-title, .fecha-box-title {
+            font-size: 11px;
+            font-weight: 700;
+            color: white;
+            background: #003d7a;
+            padding: 4px;
+            margin: -8px -8px 8px -8px;
+        }
+
+        .folio-box-value, .fecha-box-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: #c41e3a;
+            min-height: 30px;
+        }
+
+        .form-content {
+            padding: 30px;
+        }
+
+        .form-section {
+            margin-bottom: 30px;
+        }
+
+        .section-header {
+            background: #003d7a;
+            color: white;
+            padding: 8px 12px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .form-row.full {
+            grid-template-columns: 1fr;
+        }
+
+        .form-row.three {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-size: 12px;
+            font-weight: 600;
+            color: #1d1d1f;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        label.optional::after {
+            content: " (Opcional)";
+            font-size: 11px;
+            font-weight: 400;
+            color: #86868b;
+            text-transform: none;
+        }
+
+        input[type="text"],
+        input[type="tel"],
+        input[type="email"],
+        input[type="date"],
+        input[type="number"],
+        select,
+        textarea {
+            padding: 10px;
+            border: 1px solid #d2d2d7;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: all 0.2s ease;
+        }
+
+        input[type="text"]:focus,
+        input[type="tel"]:focus,
+        input[type="email"]:focus,
+        input[type="date"]:focus,
+        input[type="number"]:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #0a84ff;
+            box-shadow: 0 0 0 3px rgba(10, 132, 255, 0.1);
+        }
+
+        .two-col-measure {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 12px;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 20px;
+            margin: 12px 0;
+            align-items: center;
+        }
+
+        .radio-group label {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0;
+            text-transform: none;
+            font-weight: 400;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        input[type="radio"] {
+            margin-right: 8px;
+            cursor: pointer;
+            accent-color: #003d7a;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 10px 0;
+        }
+
+        input[type="checkbox"] {
+            accent-color: #003d7a;
+            cursor: pointer;
+            width: 18px;
+            height: 18px;
+        }
+
+        .conditional-fields {
+            background: #f5f5f7;
+            padding: 16px;
+            border-radius: 6px;
+            margin-top: 16px;
+            border-left: 3px solid #003d7a;
+        }
+
+        #map {
+            width: 100%;
+            height: 250px;
+            border-radius: 6px;
+            margin-top: 12px;
+            border: 1px solid #d2d2d7;
+        }
+
+        .summary-box {
+            background: #f5f5f7;
+            padding: 20px;
+            border-radius: 6px;
+            border: 1px solid #e5e5e7;
+            margin-top: 20px;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #e5e5e7;
+        }
+
+        .summary-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .summary-label {
+            font-weight: 600;
+            color: #1d1d1f;
+        }
+
+        .summary-value {
+            font-weight: 700;
+            color: #003d7a;
+        }
+
+        .observations-box {
+            background: white;
+            border: 1px solid #d2d2d7;
+            padding: 16px;
+            border-radius: 6px;
+            min-height: 60px;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .conditions-box {
+            background: #fffbea;
+            border-left: 3px solid #ffc107;
+            padding: 16px;
+            border-radius: 6px;
+            margin: 20px 0;
+        }
+
+        .conditions-box h3 {
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #1d1d1f;
+        }
+
+        .conditions-box p {
+            font-size: 12px;
+            line-height: 1.6;
+            color: #666;
+            margin-bottom: 8px;
+        }
+
+        .signature-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #003d7a;
+        }
+
+        .signature-box {
+            text-align: center;
+        }
+
+        .signature-line {
+            border-top: 1px solid #1d1d1f;
+            height: 50px;
+            margin-bottom: 8px;
+        }
+
+        .signature-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: #1d1d1f;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 30px;
+            justify-content: center;
+        }
+
+        button {
+            padding: 14px 32px;
+            font-size: 15px;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .btn-submit {
+            background: #003d7a;
+            color: white;
+            flex: 1;
+        }
+
+        .btn-submit:hover {
+            background: #002d5a;
+            box-shadow: 0 4px 12px rgba(0, 61, 122, 0.3);
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-reset {
+            background: #e5e5e7;
+            color: #1d1d1f;
+        }
+
+        .btn-reset:hover {
+            background: #d2d2d7;
+        }
+
+        .btn-download {
+            background: #28a745;
+            color: white;
+            margin-top: 10px;
+            display: none;
+            width: 100%;
+        }
+
+        .btn-download:hover {
+            background: #218838;
+        }
+
+        .success-message, .error-message {
+            padding: 14px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            display: none;
+            font-size: 14px;
+        }
+
+        .success-message {
+            background: #d1f2db;
+            color: #1b3329;
+            border-left: 3px solid #34a853;
+        }
+
+        .error-message {
+            background: #fce8e6;
+            color: #5e1917;
+            border-left: 3px solid #ea4335;
+        }
+
+        .field-label-small {
+            font-size: 11px;
+            color: #86868b;
+            font-weight: 400;
+            display: block;
+            margin-top: 4px;
+        }
+
+        /* MODAL WHATSAPP Y DESCARGA */
+        .whatsapp-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(4px);
+        }
+
+        .whatsapp-modal.active {
+            display: flex;
+        }
+
+        .whatsapp-bubble {
+            background: white;
+            border-radius: 16px;
+            padding: 28px;
+            max-width: 400px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: #86868b;
+        }
+
+        .whatsapp-button {
+            background: #25d366;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        /* ===== SELECTOR SUCURSAL / DOMICILIO ===== */
+        .tipo-toggle { position: relative; display: flex; width: 230px; max-width: 100%; margin: 0 auto 22px; padding: 4px; background: #e9ecf6; border-radius: 999px; }
+        .tipo-toggle::before { content: ''; position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); background: #1d3f94; border-radius: 999px; box-shadow: 0 2px 8px rgba(29, 63, 148, .35); transition: transform .35s cubic-bezier(.4, 0, .2, 1); }
+        .tipo-toggle[data-modo="domicilio"]::before { transform: translateX(100%); }
+        .tipo-opt { position: relative; z-index: 1; flex: 1 1 0; cursor: pointer; }
+        .tipo-opt input { position: absolute; opacity: 0; pointer-events: none; }
+        .tipo-opt span { display: block; text-align: center; padding: 7px 8px; font-weight: 600; font-size: 13px; color: #1d3f94; transition: color .3s; user-select: none; }
+        .tipo-opt input:checked + span { color: #fff; }
+        .tipo-opt input:focus-visible + span { outline: 2px solid #8aa4e6; outline-offset: 1px; border-radius: 999px; }
+        fieldset.vista:not([hidden]) { animation: vistaIn .3s ease; }
+        @keyframes vistaIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+        @media (prefers-reduced-motion: reduce) {
+            .tipo-toggle::before, .tipo-opt span { transition: none; }
+            fieldset.vista:not([hidden]) { animation: none; }
+        }
+        fieldset.vista { border: 0; padding: 0; margin: 0; min-width: 0; }
+        fieldset.vista[hidden] { display: none; }
+        .wa-num { display: none; }
+        .modo-sucursal .wa-num { display: inline; }
+        .modo-sucursal .folio-box-title, .modo-sucursal .fecha-box-title { background: #1d3f94 !important; color: #fff !important; }
+        .modo-sucursal .folio-box-value { color: #d0202e !important; }
+        .modo-sucursal .title-section h1 { color: #1d3f94; }
+
+        /* ===== VISTA SUCURSAL (nota física) ===== */
+        .nota { --azul: #1d3f94; --rojo: #d0202e; --linea: #b8bbe3; color: var(--azul); }
+        .nt-box { border: 2px solid var(--azul); border-radius: 6px; padding: 10px 14px; margin-bottom: 14px; }
+        .nt-row { display: flex; gap: 18px; align-items: flex-end; margin: 6px 0; }
+        .nt-f { display: flex; align-items: flex-end; gap: 6px; flex: 1; font-weight: 600; font-size: 14px; min-width: 0; }
+        .nt-f.sm { flex: 0 0 38%; }
+        .nt-f > span { white-space: nowrap; }
+        .nt-f input, .nt-f select { flex: 1; min-width: 0; border: 0; border-bottom: 1px solid var(--linea); border-radius: 0; background: transparent; padding: 6px 4px; font-size: 15px; color: #1d1d1f; }
+        .nt-f input:focus, .nt-f select:focus { outline: 0; border-bottom-color: var(--azul); }
+        .nt-trajes { display: grid; grid-template-columns: 1fr 1fr; }
+        .nt-trajes > div { padding: 4px 14px; }
+        .nt-trajes > div + div { border-left: 1px solid var(--linea); }
+        .nt-cond { font-size: 11px; font-weight: 600; line-height: 1.4; }
+        .nt-cond p { margin: 3px 0; }
+        .nt-cond input { width: 64px; border: 0; border-bottom: 1px solid var(--azul); font-size: 12px; text-align: center; color: #1d1d1f; background: transparent; }
+        .nt-bottom { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+        .nt-card { border: 2px solid var(--azul); border-radius: 6px; overflow: hidden; display: flex; flex-direction: column; }
+        .nt-card h4 { background: var(--azul); color: #fff; text-align: center; padding: 7px; font-size: 14px; letter-spacing: .5px; }
+        .nt-card.req h4 { background: var(--rojo); }
+        .nt-card .cuerpo { padding: 10px 12px; flex: 1; }
+        .nt-req { color: var(--rojo); text-align: center; font-weight: 600; font-size: 15px; line-height: 1.4; }
+        .nt-firma { min-height: 70px; border-bottom: 1px solid var(--linea); }
+        /* ===== TIPO DE SERVICIO (domicilio) ===== */
+        .servicio-opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 6px; }
+        .servicio-opt { position: relative; cursor: pointer; }
+        .servicio-opt input { position: absolute; opacity: 0; pointer-events: none; }
+        .servicio-opt span { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 48px; padding: 8px 10px; border: 1.5px solid #d2d2d7; border-radius: 10px; font-size: 14px; font-weight: 600; color: #515154; background: #fff; transition: all .2s; user-select: none; }
+        .servicio-opt:hover span { border-color: #1d3f94; }
+        .servicio-opt input:checked + span { border-color: #1d3f94; background: #eef2fb; color: #1d3f94; box-shadow: 0 0 0 1px #1d3f94; }
+        .servicio-opt input:checked + span::before { content: '✓'; margin-right: 6px; font-weight: 700; }
+        .servicio-opt input:focus-visible + span { outline: 2px solid #8aa4e6; outline-offset: 2px; }
+        @media (max-width: 480px) { .servicio-opts { grid-template-columns: 1fr; } }
+
+        /* ===== ANCHO Y RESPONSIVO ===== */
+        .container { transition: max-width .35s ease; }
+        .container.modo-sucursal { max-width: 1240px; }          /* la nota aprovecha la pantalla horizontal */
+        .nt-cond { column-count: 2; column-gap: 32px; }
+        .nt-cond p { break-inside: avoid; }
+        .nt-bottom { grid-template-columns: 1fr 1fr 1.2fr; }
+
+        /* Tablet */
+        @media (max-width: 1000px) {
+            .nt-cond { column-count: 1; }
+            .nt-row.fechas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+            .nt-f.fecha { flex-direction: column; align-items: stretch; gap: 0; }
+            .nt-f.fecha span { font-size: 12px; }
+            .nt-bottom { grid-template-columns: 1fr 1fr; }
+            .nt-card.importes { grid-column: 1 / -1; }
+        }
+
+        /* Teléfono */
+        @media (max-width: 700px) {
+            body { padding: 8px; }
+            .header { padding: 16px; }
+            .header-top { grid-template-columns: 1fr; text-align: center; gap: 12px; }
+            .form-content { padding: 16px 12px; }
+            .nt-box { padding: 8px 10px; }
+            .nt-row.apila { flex-direction: column; align-items: stretch; gap: 2px; }
+            .nt-row.apila .nt-f.sm { flex: 1; }
+            .nt-row.fechas { grid-template-columns: 1fr; gap: 2px; }
+            .nt-f.fecha { flex-direction: row; align-items: flex-end; gap: 6px; }
+            .nt-f.fecha span { font-size: 14px; }
+            .nt-trajes { grid-template-columns: 1fr; }
+            .nt-trajes > div { padding: 4px 0; }
+            .nt-trajes > div + div { border-left: 0; border-top: 1px solid var(--linea); margin-top: 8px; padding-top: 10px; }
+            .nt-bottom { grid-template-columns: 1fr; }
+        }
+
+        /* ===== IMPRESIÓN: TICKET TÉRMICO 80mm ===== */
+        #ticketImpresion { display: none; }
+        .btn-nuevo { background: #f5f5f7; color: #1d1d1f; width: 100%; border: 1px solid #d2d2d7; }
+
+        @page { margin: 0; }
+
+        @media print {
+            html, body { background: #fff !important; margin: 0 !important; padding: 0 !important; }
+            body > *:not(#ticketImpresion) { display: none !important; }
+
+            #ticketImpresion {
+                display: block !important;
+                width: 72mm;
+                margin: 0 auto;
+                padding: 3mm 2mm 8mm;
+                font-family: 'Courier New', Courier, monospace;
+                font-size: 11px;
+                line-height: 1.3;
+                color: #000;
+                background: #fff;
+            }
+            #ticketImpresion div { word-wrap: break-word; }
+            .t-center { text-align: center; }
+            .t-logo { width: 26mm; height: auto; filter: grayscale(1) contrast(1.3); }
+            .t-brand { font-size: 15px; font-weight: bold; letter-spacing: 1px; }
+            .t-sep { border-top: 1px dashed #000; margin: 5px 0; }
+            .t-title { font-weight: bold; text-transform: uppercase; }
+            .t-folio { font-size: 18px; font-weight: bold; }
+            .t-row { display: flex; justify-content: space-between; }
+            .t-total { font-size: 13px; font-weight: bold; }
+            .t-small { font-size: 9px; line-height: 1.25; }
+            .t-firma { border-top: 1px solid #000; margin-top: 12mm; padding-top: 2px; text-align: center; font-size: 9px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- TICKET PARA IMPRESIÓN (se genera por JavaScript al imprimir) -->
+<div id="ticketImpresion"></div>
+    <div class="container modo-sucursal" id="appContainer">
+        <!-- HEADER -->
+        <div class="header">
+            <div class="header-top">
+                <div class="logo-section">
+                    <img src="logo.jpg" alt="D&C Tuxedos" onerror="this.style.display='none'">
+                </div>
+                <div class="title-section">
+                    <h1>Renta y Venta de Trajes & Smoking</h1>
+                    <p><strong>Suc. Guadalupe</strong><br>Eloy Cavazos No. 2629, Col. Mirador de la Silla<br>Tel: (81) 3499-0277<span class="wa-num"> · WhatsApp 813-246-2991</span></p>
+                    <p><strong>Suc. Apodaca</strong><br>Los Fresnos No. 305, Los Fresnos<br>Tel: (81) 2261-9347<span class="wa-num"> · WhatsApp 811-514-9059</span></p>
+                    <p><strong>Suc. García</strong><br>Av. Villa Corona No. 632, Col. Mitras Pte.<br>Tel: (81) 8212-9485<span class="wa-num"> · WhatsApp 812-052-1996</span></p>
+                </div>
+                <div class="folio-section">
+                    <div class="folio-box">
+                        <div class="folio-box-title">FOLIO</div>
+                        <div class="folio-box-value" id="folioDisplay">Cargando...</div>
+                    </div>
+                    <div class="fecha-box">
+                        <div class="fecha-box-title">FECHA</div>
+                        <div class="fecha-box-value" id="fechaDisplay">-</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="success-message" id="successMessage">
+                ✓ Formulario enviado correctamente
+            </div>
+
+            <button type="button" class="btn-download" id="downloadBtn" onclick="mostrarWhatsApp()">
+                📄 Descargar / Enviar Comprobante
+            </button>
+
+            <div class="error-message" id="errorMessage">
+                ✗ Error: <span id="errorText"></span>
+            </div>
+        </div>
+
+        <div class="form-content">
+            <form id="rentForm">
+                <!-- SELECTOR SUCURSAL / DOMICILIO -->
+                <div class="tipo-toggle" id="tipoToggle" data-modo="sucursal" role="radiogroup" aria-label="Tipo de servicio">
+                    <label class="tipo-opt"><input type="radio" name="tipoEntrega" value="sucursal" checked><span>🏬 Sucursal</span></label>
+                    <label class="tipo-opt"><input type="radio" name="tipoEntrega" value="domicilio"><span>🚚 Domicilio</span></label>
+                </div>
+
+                <!-- VISTA DOMICILIO (diseño actual) -->
+                <fieldset class="vista" id="vistaDomicilio" disabled hidden>
+                <!-- DATOS DEL CLIENTE -->
+                <div class="form-section">
+                    <div class="section-header">Datos del Cliente</div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="nombre">Nombre</label>
+                            <input type="text" id="nombre" name="nombre" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="telefono">Teléfono</label>
+                            <input type="tel" id="telefono" name="telefono" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="direccion">Dirección</label>
+                            <input type="text" id="direccion" name="direccion" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="ciudad">Ciudad</label>
+                            <input type="text" id="ciudad" name="ciudad" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="entreCalle1" class="optional">Entre Calle</label>
+                            <input type="text" id="entreCalle1" name="entreCalle1" placeholder="Primera calle">
+                        </div>
+                        <div class="form-group">
+                            <label for="entreCalle2" class="optional">y Calle</label>
+                            <input type="text" id="entreCalle2" name="entreCalle2" placeholder="Segunda calle">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DATOS DEL EVENTO -->
+                <div class="form-section">
+                    <div class="section-header">Datos del Evento</div>
+                    <div class="form-row three">
+                        <div class="form-group">
+                            <label for="fechaEvento">Fecha del Evento</label>
+                            <input type="date" id="fechaEvento" name="fechaEvento" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="fechaEntrega">Fecha de Entrega</label>
+                            <input type="date" id="fechaEntrega" name="fechaEntrega" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="fechaDevolucion">Fecha de Devolución</label>
+                            <input type="date" id="fechaDevolucion" name="fechaDevolucion" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DATOS DEL TRAJE 1 -->
+                <div class="form-section">
+                    <div class="section-header">Datos del Traje</div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="tipoTraje1">Estilo</label>
+                            <input type="text" id="tipoTraje1" name="tipoTraje1" placeholder="Casual Negro" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="tipoTraje2" class="optional">Estilo (2do Traje)</label>
+                            <input type="text" id="tipoTraje2" name="tipoTraje2" placeholder="Opcional">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="sacoTalla1">Saco</label>
+                            <div class="two-col-measure">
+                                <input type="text" id="sacoTalla1" name="sacoTalla1" placeholder="Talla" required>
+                                <input type="text" id="sacoManga1" name="sacoManga1" placeholder="M:" class="optional">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="sacoTalla2" class="optional">Saco (2do)</label>
+                            <div class="two-col-measure">
+                                <input type="text" id="sacoTalla2" name="sacoTalla2" placeholder="Talla">
+                                <input type="text" id="sacoManga2" name="sacoManga2" placeholder="M:">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="pantalonTalla1">Pantalón</label>
+                            <div class="two-col-measure">
+                                <input type="text" id="pantalonTalla1" name="pantalonTalla1" placeholder="Talla" required>
+                                <input type="text" id="pantalonLargo1" name="pantalonLargo1" placeholder="L:" class="optional">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="pantalonTalla2" class="optional">Pantalón (2do)</label>
+                            <div class="two-col-measure">
+                                <input type="text" id="pantalonTalla2" name="pantalonTalla2" placeholder="Talla">
+                                <input type="text" id="pantalonLargo2" name="pantalonLargo2" placeholder="L:">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="camisaTalla1">Camisa</label>
+                            <div class="two-col-measure">
+                                <input type="text" id="camisaTalla1" name="camisaTalla1" placeholder="Talla" required>
+                                <input type="text" id="camisaCuello1" name="camisaCuello1" placeholder="C:" class="optional">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="camisaTalla2" class="optional">Camisa (2do)</label>
+                            <div class="two-col-measure">
+                                <input type="text" id="camisaTalla2" name="camisaTalla2" placeholder="Talla">
+                                <input type="text" id="camisaCuello2" name="camisaCuello2" placeholder="C:">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="calzado1" class="optional">Zapatos</label>
+                            <input type="text" id="calzado1" name="calzado1" placeholder="Talla">
+                        </div>
+                        <div class="form-group">
+                            <label for="calzado2" class="optional">Zapatos (2do)</label>
+                            <input type="text" id="calzado2" name="calzado2" placeholder="Talla">
+                        </div>
+                    </div>
+
+                    <div class="form-row full">
+                        <div class="form-group">
+                            <label for="accesorios1" class="optional">Accesorios</label>
+                            <textarea id="accesorios1" name="accesorios1" placeholder="Corbata, pañuelo, cinturón..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-row full">
+                        <div class="form-group">
+                            <label for="accesorios2" class="optional">Accesorios (2do)</label>
+                            <textarea id="accesorios2" name="accesorios2" placeholder="Corbata, pañuelo, cinturón..."></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SERVICIO A DOMICILIO (OPCIONAL) -->
+                <div class="form-section">
+                    <div class="section-header">Servicio a Domicilio</div>
+
+                    <div class="conditional-fields" id="domicilioFields" style="display: none;">
+                        <div class="form-row full">
+                            <div class="form-group">
+                                <label>Tipo de Servicio</label>
+                                <div class="servicio-opts" role="radiogroup" aria-label="Tipo de servicio">
+                                    <label class="servicio-opt"><input type="radio" name="tipoServicio" value="Entrega" required><span>Entrega</span></label>
+                                    <label class="servicio-opt"><input type="radio" name="tipoServicio" value="Recolección" required><span>Recolección</span></label>
+                                    <label class="servicio-opt"><input type="radio" name="tipoServicio" value="Entrega y Recolección" required><span>Entrega y Recolección</span></label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-row full">
+                            <div class="form-group">
+                                <label for="horarioEntrega">Horario de Entrega</label>
+                                <select id="horarioEntrega" name="horarioEntrega">
+                                    <option value="">Seleccionar</option>
+                                    <option value="10:00am-9:00pm">10:00 AM - 9:00 PM</option>
+                                    <option value="12:00pm-4:00pm">12:00 PM - 4:00 PM</option>
+                                    <option value="5:00pm-9:00pm">5:00 PM - 9:00 PM</option>
+                                </select>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- OBSERVACIONES -->
+                <div class="form-section">
+                    <div class="section-header">Observaciones</div>
+                    <textarea id="observaciones" name="observaciones" class="observations-box" placeholder="Notas adicionales..."></textarea>
+                </div>
+
+                <!-- CONDICIONES -->
+                <div class="conditions-box">
+                    <h3>CONDICIONES</h3>
+                    <p><strong>1. Revisión de las prendas:</strong> El cliente cuenta con un plazo máximo de 12 horas a partir de la entrega para verificar que el traje se encuentre completo.</p>
+                    <p><strong>2. Anticipo:</strong> El importe entregado como anticipo no es reembolsable, independientemente del motivo de cancelación.</p>
+                    <p><strong>3. Devolución de las prendas:</strong> Las prendas deberán ser devueltas completas y en las mismas condiciones. Cualquier pérdida, daño o deterioro generará un cargo adicional.</p>
+                </div>
+
+                <!-- MÉTODO DE PAGO -->
+                <div class="form-section">
+                    <div class="section-header">Método de Pago</div>
+                    <div class="form-group">
+                        <label for="metodoPago">Método de Pago</label>
+                        <select id="metodoPago" name="metodoPago" required>
+                            <option value="">Seleccionar</option>
+                            <option value="Efectivo">Efectivo</option>
+                            <option value="Tarjeta">Tarjeta</option>
+                            <option value="Transferencia">Transferencia</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- IMPORTES -->
+                <div class="form-section">
+                    <div class="section-header">Importes</div>
+                    <div class="form-row three">
+                        <div class="form-group">
+                            <label for="importe">Importe ($)</label>
+                            <input type="number" id="importe" name="importe" min="0" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="anticipo">Anticipo ($)</label>
+                            <input type="number" id="anticipo" name="anticipo" min="0" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="saldo">Saldo ($)</label>
+                            <input type="number" id="saldo" name="saldo" min="0" step="0.01" readonly style="background: #f5f5f7;">
+                        </div>
+                    </div>
+
+                    <div class="summary-box">
+                        <div class="summary-item">
+                            <span class="summary-label">Importe:</span>
+                            <span class="summary-value">$ <span id="displayImporte">0.00</span></span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Anticipo:</span>
+                            <span class="summary-value">$ <span id="displayAnticipo">0.00</span></span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Saldo:</span>
+                            <span class="summary-value">$ <span id="displaySaldo">0.00</span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FIRMA DE CONFORMIDAD -->
+                <div class="form-section">
+                    <div class="section-header">Firma de Conformidad</div>
+
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="confirmRequisitos" name="confirmRequisitos" required>
+                        <label for="confirmRequisitos">Confirmo haber revisado el traje y sus especificaciones</label>
+                    </div>
+
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="confirmCondiciones" name="confirmCondiciones" required>
+                        <label for="confirmCondiciones">Acepto las condiciones de renta y devolución</label>
+                    </div>
+
+                    <div class="signature-section">
+                        <div class="signature-box">
+                            <div class="signature-line"></div>
+                            <div class="signature-label">Firma del Cliente</div>
+                        </div>
+                        <div class="signature-box">
+                            <div class="signature-label" style="margin-bottom: 50px;">Fecha: ___________</div>
+                        </div>
+                    </div>
+                </div>
+
+                </fieldset>
+
+                <!-- VISTA SUCURSAL (réplica de la nota física) -->
+                <fieldset class="vista nota" id="vistaSucursal">
+                    <div class="nt-box">
+                        <div class="nt-row apila">
+                            <label class="nt-f"><span>Nombre:</span><input type="text" name="nombre" required></label>
+                            <label class="nt-f sm"><span>Tel:</span><input type="tel" name="telefono" required></label>
+                        </div>
+                        <div class="nt-row apila">
+                            <label class="nt-f"><span>Dirección:</span><input type="text" name="direccion"></label>
+                            <label class="nt-f sm"><span>Ciudad:</span><input type="text" name="ciudad"></label>
+                        </div>
+                        <div class="nt-row fechas">
+                            <label class="nt-f fecha"><span>Fecha del Evento:</span><input type="date" name="fechaEvento" required></label>
+                            <label class="nt-f fecha"><span>Fecha de Entrega:</span><input type="date" name="fechaEntrega" required></label>
+                            <label class="nt-f fecha"><span>Fecha de Devolución:</span><input type="date" name="fechaDevolucion" required></label>
+                        </div>
+                    </div>
+
+                    <div class="nt-box">
+                        <div class="nt-trajes">
+                            <div>
+                                <label class="nt-f"><span>Estilo:</span><input type="text" name="tipoTraje1" required></label>
+                                <div class="nt-row"><label class="nt-f"><span>Saco:</span><input type="text" name="sacoTalla1" required></label><label class="nt-f sm"><span>M:</span><input type="text" name="sacoManga1"></label></div>
+                                <div class="nt-row"><label class="nt-f"><span>Pantalón:</span><input type="text" name="pantalonTalla1" required></label><label class="nt-f sm"><span>L:</span><input type="text" name="pantalonLargo1"></label></div>
+                                <div class="nt-row"><label class="nt-f"><span>Camisa:</span><input type="text" name="camisaTalla1" required></label><label class="nt-f sm"><span>C:</span><input type="text" name="camisaCuello1"></label></div>
+                                <label class="nt-f"><span>Accesorios:</span><input type="text" name="accesorios1"></label>
+                            </div>
+                            <div>
+                                <label class="nt-f"><span>Estilo:</span><input type="text" name="tipoTraje2"></label>
+                                <div class="nt-row"><label class="nt-f"><span>Saco:</span><input type="text" name="sacoTalla2"></label><label class="nt-f sm"><span>M:</span><input type="text" name="sacoManga2"></label></div>
+                                <div class="nt-row"><label class="nt-f"><span>Pantalón:</span><input type="text" name="pantalonTalla2"></label><label class="nt-f sm"><span>L:</span><input type="text" name="pantalonLargo2"></label></div>
+                                <div class="nt-row"><label class="nt-f"><span>Camisa:</span><input type="text" name="camisaTalla2"></label><label class="nt-f sm"><span>C:</span><input type="text" name="camisaCuello2"></label></div>
+                                <label class="nt-f"><span>Accesorios:</span><input type="text" name="accesorios2"></label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="nt-box nt-cond">
+                        <p>1.- DEBERÁ CUMPLIR EL 50% DEL ANTICIPO. EL IMPORTE LE GARANTIZA QUE USTED RECIBA SU TRAJE DEBIDAMENTE ARREGLADO A LA FECHA DE ENTREGA.</p>
+                        <p>2.- EL IMPORTE O ANTICIPO NO ES REEMBOLSABLE EN NINGUNA CIRCUNSTANCIA YA QUE AL SEPARAR SU TRAJE QUEDAMOS IMPEDIDOS DE RENTARLO A OTRO CLIENTE.</p>
+                        <p>3.- SI LA ENTREGA EXCEDIESE LA FECHA PACTADA DEBERÁ PAGAR $ <input type="number" name="cargoDiario" min="0" step="0.01" aria-label="Cargo diario"> DIARIOS Y AL TERCER DÍA UNA RENTA COMPLETA.</p>
+                        <p>4.- SI RESULTA DAÑADO EL TRAJE DURANTE LA RENTA, EL CONTRATANTE OBLIGATORIAMENTE SE VERÁ PRECISADO A EFECTUAR EL PAGO TOTAL CORRESPONDIENTE AL COSTO DEL TRAJE A CONFORMIDAD EXPRESA DE "DISEÑOS Y CONFECCIONES" DEPENDIENDO DE LA CALIDAD, TELAS, HECHURAS, ETC.</p>
+                    </div>
+
+                    <div class="nt-bottom">
+                        <div class="nt-card">
+                            <h4>FIRMA DE CONFORMIDAD</h4>
+                            <div class="cuerpo"><div class="nt-firma"></div><div style="font-weight:600;font-size:14px;margin-top:4px;">Cliente</div></div>
+                        </div>
+                        <div class="nt-card req">
+                            <h4>REQUISITOS</h4>
+                            <div class="cuerpo nt-req">Comprobante de domicilio<br>identificación</div>
+                        </div>
+                        <div class="nt-card importes">
+                            <h4>IMPORTES</h4>
+                            <div class="cuerpo">
+                                <label class="nt-f"><span>Importe $</span><input type="number" id="s_importe" name="importe" min="0" step="0.01" required></label>
+                                <label class="nt-f"><span>Anticipo $</span><input type="number" id="s_anticipo" name="anticipo" min="0" step="0.01" required></label>
+                                <label class="nt-f"><span>Saldo $</span><input type="number" id="s_saldo" name="saldo" readonly style="font-weight:700;"></label>
+                                <label class="nt-f" style="margin-top:8px;"><span>Pago:</span>
+                                    <select name="metodoPago" required>
+                                        <option value="">Seleccionar</option>
+                                        <option value="Efectivo">Efectivo</option>
+                                        <option value="Tarjeta">Tarjeta</option>
+                                        <option value="Transferencia">Transferencia</option>
+                                    </select>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <!-- BOTONES -->
+                <div class="button-group">
+                    <button type="submit" class="btn-submit" id="submitBtn">Enviar Formulario</button>
+                    <button type="reset" class="btn-reset">Limpiar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL POST-ENVÍO: DESCARGAR O ENVIAR POR WHATSAPP -->
+    <div class="whatsapp-modal" id="whatsappModal">
+        <div class="whatsapp-bubble">
+            <button type="button" class="close-modal" onclick="cerrarWhatsApp()">&times;</button>
+            <div style="font-size: 40px; margin-bottom: 10px;">✅</div>
+            <h3>¡Formulario Guardado!</h3>
+            <p style="font-size: 14px; color: #666; margin-bottom: 18px;">Folio <strong id="modalFolio">-</strong> registrado. ¿Qué deseas hacer?</p>
+
+            <button type="button" class="whatsapp-button" style="background: #003d7a; width: 100%;" onclick="descargarHojaRenta()">
+                📄 Descargar / Imprimir Comprobante
+            </button>
+            <button type="button" class="whatsapp-button" style="width: 100%;" onclick="enviarWhatsAppCliente()">
+                💬 Enviar por WhatsApp al cliente
+            </button>
+            <button type="button" class="whatsapp-button btn-nuevo" onclick="nuevoRegistro()">
+                ➕ Nuevo registro
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let currentFolio = null;
+        const form = document.getElementById('rentForm');
+        const tipoEntregaRadios = document.querySelectorAll('input[name="tipoEntrega"]');
+        const importeInput = document.getElementById('importe');
+        const anticipoInput = document.getElementById('anticipo');
+        const saldoInput = document.getElementById('saldo');
+        const submitBtn = document.getElementById('submitBtn');
+        const folioDisplay = document.getElementById('folioDisplay');
+        const downloadBtn = document.getElementById('downloadBtn');
+
+      // Copia la URL exacta de tu implementación activa en Apps Script
+const GOOGLE_SHEETS_URL = 'https://script.google.com/macros/s/AKfycbxMpGBTT2qVx9_Rq5MS-M6aZp-mMS0lj_GnOcXYdRrCXyP1BmKFadJEL0J8Gp_rNDEHFg/exec';
+
+// Consulta el Folio en tiempo real al cargar la página
+async function fetchNextFolio() {
+    const tipo = document.querySelector('input[name="tipoEntrega"]:checked')?.value || 'sucursal';
+    folioDisplay.textContent = "Cargando...";
+    try {
+        const response = await fetch(`${GOOGLE_SHEETS_URL}?action=getFolio&tipo=${tipo}`);
+        const result = await response.json();
+        if (result.status === 'success' && result.nextFolio) {
+            currentFolio = result.nextFolio;
+            folioDisplay.textContent = currentFolio;
+        } else {
+            throw new Error(result.message || 'Respuesta sin folio');
+        }
+    } catch (error) {
+        console.error("Error al consultar folio:", error);
+        currentFolio = '';
+        folioDisplay.textContent = "Se asigna al enviar";
+    }
+}
+
+        window.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('fechaDisplay').textContent = new Date().toLocaleDateString('es-MX');
+            aplicarModo();
+            fetchNextFolio();
+        });
+
+        // ---------- Modo Sucursal / Domicilio ----------
+        // Solo la vista activa queda habilitada: sus campos son los que se validan y se envían.
+        function aplicarModo() {
+            const dom = document.querySelector('input[name="tipoEntrega"]:checked')?.value === 'domicilio';
+            const vd = document.getElementById('vistaDomicilio');
+            const vs = document.getElementById('vistaSucursal');
+            const salida = dom ? vs : vd, entrada = dom ? vd : vs;
+
+            // Al cambiar de vista se conserva lo ya capturado (campos con el mismo nombre)
+            salida.querySelectorAll('[name]').forEach(el => {
+                const dest = entrada.querySelector(`[name="${el.name}"]`);
+                if (dest && el.value && el.type !== 'checkbox') dest.value = el.value;
+            });
+
+            vd.hidden = !dom; vd.disabled = !dom;
+            vs.hidden = dom;  vs.disabled = dom;
+            document.getElementById('appContainer').classList.toggle('modo-sucursal', !dom);
+            document.getElementById('tipoToggle').dataset.modo = dom ? 'domicilio' : 'sucursal';
+            updateSaldo();
+        }
+        ['s_importe', 's_anticipo'].forEach(id => document.getElementById(id).addEventListener('input', updateSaldo));
+
+        tipoEntregaRadios.forEach(radio => {
+            radio.addEventListener('change', () => {
+                aplicarModo();
+                const domicilioFields = document.getElementById('domicilioFields');
+                if (document.querySelector('input[name="tipoEntrega"]:checked').value === 'domicilio') {
+                    domicilioFields.style.display = 'block';
+                } else {
+                    domicilioFields.style.display = 'none';
+                }
+                fetchNextFolio(); // cada hoja (DOMICILIO / SUCURSAL) tiene su propio folio
+            });
+        });
+
+        function updateSaldo() {
+            const importe = parseFloat(importeInput.value) || 0;
+            const anticipo = parseFloat(anticipoInput.value) || 0;
+            const saldo = importe - anticipo;
+            saldoInput.value = saldo.toFixed(2);
+            // Vista sucursal
+            const sImp = parseFloat(document.getElementById('s_importe').value) || 0;
+            const sAnt = parseFloat(document.getElementById('s_anticipo').value) || 0;
+            document.getElementById('s_saldo').value = (sImp - sAnt).toFixed(2);
+            document.getElementById('displayImporte').textContent = importe.toFixed(2);
+            document.getElementById('displayAnticipo').textContent = anticipo.toFixed(2);
+            document.getElementById('displaySaldo').textContent = saldo.toFixed(2);
+        }
+
+        function mostrarWhatsApp() {
+            document.getElementById('whatsappModal').classList.add('active');
+        }
+
+        function cerrarWhatsApp() {
+            document.getElementById('whatsappModal').classList.remove('active');
+        }
+
+       
+        const TITULO_ORIGINAL = document.title;
+        let ultimoRegistro = null;
+
+        // ---------- Utilidades ----------
+        function esc(s) {
+            return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        }
+        function fechaCorta(iso) {
+            const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+            return m ? `${m[3]}/${m[2]}/${m[1]}` : (iso || '-');
+        }
+        function dinero(n) {
+            return '$' + (parseFloat(n) || 0).toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+        function val(d, k) { return String(d[k] || '').trim(); }
+
+        // ---------- Ticket ----------
+        function bloqueTraje(d, n) {
+            const v = k => val(d, k + n);
+            const hay = ['tipoTraje', 'sacoTalla', 'pantalonTalla', 'camisaTalla', 'calzado', 'accesorios'].some(k => v(k));
+            if (!hay) return '';
+            const prenda = (nombre, talla, etiq, extra) =>
+                talla ? `<div>${nombre}: ${esc(talla)}${extra ? ` (${etiq}: ${esc(extra)})` : ''}</div>` : '';
+            return `<div class="t-sep"></div><div class="t-title">Traje ${n}</div>`
+                + (v('tipoTraje') ? `<div>Estilo: ${esc(v('tipoTraje'))}</div>` : '')
+                + prenda('Saco', v('sacoTalla'), 'M', v('sacoManga'))
+                + prenda('Pantalón', v('pantalonTalla'), 'L', v('pantalonLargo'))
+                + prenda('Camisa', v('camisaTalla'), 'C', v('camisaCuello'))
+                + (v('calzado') ? `<div>Zapatos: ${esc(v('calzado'))}</div>` : '')
+                + (v('accesorios') ? `<div>Accesorios: ${esc(v('accesorios'))}</div>` : '');
+        }
+
+        function construirTicket(d) {
+            const domicilio = d.tipoEntrega === 'domicilio';
+            const dir = [val(d, 'direccion'), val(d, 'ciudad')].filter(Boolean).join(', ');
+            return `
+                <div class="t-center">
+                    <img class="t-logo" src="logo.jpg" alt="" onerror="this.style.display='none'">
+                    <div class="t-brand">D&amp;C TUXEDOS</div>
+                    <div class="t-small">Renta y Venta de Trajes &amp; Smoking</div>
+                    <div class="t-small">Guadalupe (81) 3499-0277<br>Apodaca (81) 2261-9347<br>García (81) 8212-9485</div>
+                </div>
+                <div class="t-sep"></div>
+                <div class="t-center">FOLIO<br><span class="t-folio">${esc(d.folio)}</span></div>
+                <div class="t-center">Fecha: ${esc(d.fecha)}</div>
+                <div class="t-sep"></div>
+                <div class="t-title">Cliente</div>
+                <div>${esc(val(d, 'nombre'))}</div>
+                <div>Tel: ${esc(val(d, 'telefono'))}</div>
+                ${dir ? `<div>${esc(dir)}</div>` : ''}
+                ${val(d, 'entreCalles') ? `<div>Entre: ${esc(val(d, 'entreCalles'))}</div>` : ''}
+                <div class="t-sep"></div>
+                <div class="t-title">Fechas</div>
+                <div class="t-row"><span>Evento:</span><span>${fechaCorta(d.fechaEvento)}</span></div>
+                <div class="t-row"><span>Entrega:</span><span>${fechaCorta(d.fechaEntrega)}</span></div>
+                <div class="t-row"><span>Devolución:</span><span>${fechaCorta(d.fechaDevolucion)}</span></div>
+                <div>Servicio: ${domicilio ? 'A DOMICILIO' + (val(d, 'tipoServicio') ? ' - ' + esc(val(d, 'tipoServicio')) : '') : 'En sucursal'}</div>
+                ${domicilio && val(d, 'horarioEntrega') ? `<div>Horario: ${esc(val(d, 'horarioEntrega'))}</div>` : ''}
+                ${bloqueTraje(d, 1)}
+                ${bloqueTraje(d, 2)}
+                ${val(d, 'observaciones') ? `<div class="t-sep"></div><div class="t-title">Observaciones</div><div>${esc(val(d, 'observaciones'))}</div>` : ''}
+                <div class="t-sep"></div>
+                <div class="t-title">Pago${val(d, 'metodoPago') ? ' (' + esc(val(d, 'metodoPago')) + ')' : ''}</div>
+                <div class="t-row"><span>Importe:</span><span>${dinero(d.importe)}</span></div>
+                <div class="t-row"><span>Anticipo:</span><span>${dinero(d.anticipo)}</span></div>
+                <div class="t-row t-total"><span>SALDO:</span><span>${dinero(d.saldo)}</span></div>
+                <div class="t-sep"></div>
+                <div class="t-small">
+                    <strong>CONDICIONES</strong><br>
+                    1. Revise las prendas dentro de las 12 hrs posteriores a la entrega.<br>
+                    2. El anticipo no es reembolsable.<br>
+                    3. Devuelva las prendas completas y en buen estado; pérdida o daño genera cargo adicional.
+                </div>
+                <div class="t-firma">Firma del cliente</div>
+                <div class="t-sep"></div>
+                <div class="t-center t-small">¡Gracias por su preferencia!<br>Conserve este ticket.</div>`;
+        }
+
+        // Descargar (Guardar como PDF) o imprimir: ambos usan el diálogo de impresión
+        function descargarHojaRenta() {
+            if (!ultimoRegistro) {
+                alert('Primero envía el formulario para generar el comprobante.');
+                return;
+            }
+            document.getElementById('ticketImpresion').innerHTML = construirTicket(ultimoRegistro);
+            document.title = `Comprobante_DC_${ultimoRegistro.folio}`; // nombre sugerido del PDF
+            window.print();
+        }
+        window.addEventListener('afterprint', () => { document.title = TITULO_ORIGINAL; });
+
+        // ---------- WhatsApp al cliente ----------
+        function resumenTraje(d, n) {
+            const v = k => val(d, k + n);
+            if (!['tipoTraje', 'sacoTalla', 'pantalonTalla', 'camisaTalla'].some(k => v(k))) return '';
+            const partes = [];
+            if (v('sacoTalla')) partes.push(`Saco ${v('sacoTalla')}${v('sacoManga') ? ' (M: ' + v('sacoManga') + ')' : ''}`);
+            if (v('pantalonTalla')) partes.push(`Pantalón ${v('pantalonTalla')}${v('pantalonLargo') ? ' (L: ' + v('pantalonLargo') + ')' : ''}`);
+            if (v('camisaTalla')) partes.push(`Camisa ${v('camisaTalla')}${v('camisaCuello') ? ' (C: ' + v('camisaCuello') + ')' : ''}`);
+            return `*Traje ${n}:* ${v('tipoTraje') || '-'}${partes.length ? ' — ' + partes.join(', ') : ''}`;
+        }
+
+        function enviarWhatsAppCliente() {
+            if (!ultimoRegistro) return;
+            const d = ultimoRegistro;
+            const lineas = [
+                '*D&C TUXEDOS* 👔',
+                `Hola ${val(d, 'nombre')}, gracias por tu preferencia. Este es el resumen de tu renta:`,
+                '',
+                `*Folio:* ${d.folio}`,
+                `*Fecha del evento:* ${fechaCorta(d.fechaEvento)}`,
+                `*Entrega:* ${fechaCorta(d.fechaEntrega)}`,
+                `*Devolución:* ${fechaCorta(d.fechaDevolucion)}`,
+                ...(d.tipoEntrega === 'domicilio' && val(d, 'tipoServicio') ? [`*Servicio a domicilio:* ${val(d, 'tipoServicio')}`] : []),
+                resumenTraje(d, 1),
+                resumenTraje(d, 2),
+                '',
+                `*Importe:* ${dinero(d.importe)}`,
+                `*Anticipo:* ${dinero(d.anticipo)}`,
+                `*Saldo pendiente:* ${dinero(d.saldo)}`,
+                '',
+                'Recuerda devolver las prendas completas y en buen estado. ¡Gracias!'
+            ].filter((l, i, arr) => l !== '' || arr[i - 1] !== ''); // evita saltos dobles
+
+            // Número del cliente: 10 dígitos -> agrega lada de México (52)
+            let tel = val(d, 'telefono').replace(/\D/g, '');
+            if (tel.length === 10) tel = '52' + tel;
+            const num = (tel.length >= 12 && tel.startsWith('52')) ? tel : '';
+
+            window.open(`https://wa.me/${num}?text=${encodeURIComponent(lineas.join('\n'))}`, '_blank');
+        }
+
+        // ---------- Nuevo registro / limpiar ----------
+        function nuevoRegistro() {
+            cerrarWhatsApp();
+            form.reset();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        form.addEventListener('reset', () => {
+            setTimeout(() => {
+                aplicarModo();
+                document.getElementById('domicilioFields').style.display = 'none';
+                document.getElementById('successMessage').style.display = 'none';
+                downloadBtn.style.display = 'none';
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Enviar Formulario';
+                if (ultimoRegistro) { ultimoRegistro = null; fetchNextFolio(); }
+            }, 0);
+        });
+
+        importeInput.addEventListener('input', updateSaldo);
+        anticipoInput.addEventListener('input', updateSaldo);
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            if (!new FormData(form).get('sacoTalla1')) {
+                alert('Por favor, completa los datos del primer traje');
+                return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Enviando...';
+
+            const formData = new FormData(form);
+            const data = Object.fromEntries(formData);
+            data.folioActual = currentFolio;
+            // Las dos calles se unen en un solo dato ("Calle A y Calle B"): el script y el ticket lo usan igual que antes
+            data.entreCalles = [data.entreCalle1, data.entreCalle2].map(v => (v || '').trim()).filter(Boolean).join(' y ');
+            delete data.entreCalle1;
+            delete data.entreCalle2;
+
+            try {
+                const response = await fetch(GOOGLE_SHEETS_URL, {
+                    method: 'POST',
+                    body: JSON.stringify(data),
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' }
+                });
+
+                const result = await response.json();
+                
+                if (result && result.status === 'success') {
+                    const folioAsignado = result.folio || currentFolio;
+                    currentFolio = folioAsignado;
+                    folioDisplay.textContent = folioAsignado;
+                    document.getElementById('modalFolio').textContent = folioAsignado;
+
+                    // Copia de los datos enviados (para ticket y WhatsApp)
+                    ultimoRegistro = { ...data, folio: folioAsignado, fecha: new Date().toLocaleDateString('es-MX') };
+                    
+                    document.getElementById('successMessage').style.display = 'block';
+                    document.getElementById('errorMessage').style.display = 'none';
+                    downloadBtn.style.display = 'block';
+                    
+                    mostrarWhatsApp();
+
+                    // Evita reenviar el mismo formulario y duplicar el folio
+                    submitBtn.disabled = true;
+                    submitBtn.textContent = 'Enviado ✓';
+                } else {
+                    throw new Error(result?.message || 'Error al procesar la respuesta');
+                }
+            } catch (error) {
+                document.getElementById('errorMessage').style.display = 'block';
+                document.getElementById('errorText').textContent = error.message;
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Enviar Formulario';
+            }
+        });
+
+        updateSaldo();
+    </script>
+</body>
+</html>
